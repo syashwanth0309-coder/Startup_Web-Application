@@ -1,0 +1,7 @@
+{% extends "accounts/_auth_form.html" %}
+{% block title %}Sign Up — {{ site.company_name }}{% endblock %}
+{% block auth_title %}Create your account{% endblock %}
+{% block auth_submit_label %}Sign Up{% endblock %}
+{% block auth_extra_links %}
+<p class="text-sm text-center" style="color: var(--muted-text-color);">Already have an account? <a href="{% url 'accounts:login' %}" style="color: var(--primary-color);">Log in</a></p>
+{% endblock %}

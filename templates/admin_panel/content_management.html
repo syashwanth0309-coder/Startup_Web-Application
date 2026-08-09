@@ -1,0 +1,46 @@
+{% extends "admin_panel/_panel_base.html" %}
+{% block title %}Content Management — {{ site.company_name }}{% endblock %}
+{% block panel_content %}
+<h1 class="font-heading text-3xl font-semibold mb-8">Content Management</h1>
+
+<div class="card-surface p-6 mb-10">
+  <h2 class="font-semibold mb-6">Website Information &amp; Theme</h2>
+  <form method="post" enctype="multipart/form-data" class="grid sm:grid-cols-2 gap-5">
+    {% csrf_token %}
+    {% for field in settings_form %}
+    <div class="{% if field.name in 'about_description,mission,vision,values,history' %}sm:col-span-2{% endif %}">
+      <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="sm:col-span-2">
+      <button type="submit" name="save_settings" class="btn-primary">Save Settings</button>
+    </div>
+  </form>
+</div>
+
+<div class="card-surface p-6">
+  <h2 class="font-semibold mb-6">Homepage Sections</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ toggle_formset.management_form }}
+    <table class="w-full text-sm mb-6">
+      <thead><tr class="text-left border-b" style="border-color: var(--border-color);">
+        <th class="py-2">Section</th><th>Enabled</th><th>Display Limit</th><th>Order</th>
+      </tr></thead>
+      <tbody>
+      {% for form in toggle_formset %}
+      <tr class="border-b" style="border-color: var(--border-color);">
+        <td class="py-3">{{ form.instance.get_section_key_display }}{{ form.id }}</td>
+        <td>{{ form.is_enabled }}</td>
+        <td>{{ form.display_limit }}</td>
+        <td>{{ form.display_order }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" name="save_sections" class="btn-primary">Save Sections</button>
+  </form>
+</div>
+{% endblock %}

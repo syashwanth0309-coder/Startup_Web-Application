@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+{% if section_toggles.hero.is_enabled|default:True %}
+<section class="relative overflow-hidden" style="background: linear-gradient(180deg, var(--background-color) 0%, #ffffff 100%);">
+  <div class="container-app py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="section-eyebrow mb-4">{{ site.company_name }}</p>
+      <h1 class="font-heading text-4xl md:text-5xl font-semibold leading-tight mb-6">
+        Interiors that turn houses into homes you love coming back to.
+      </h1>
+      <p class="text-lg mb-8" style="color: var(--muted-text-color); max-width: 42ch;">{{ site.tagline }}</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="{% url 'enquiries:create' %}" class="btn-primary">Get a Free Consultation</a>
+        <a href="{% url 'projects:list' %}" class="btn-outline">View Our Projects</a>
+      </div>
+    </div>
+    <div class="rounded-[var(--border-radius-lg)] overflow-hidden shadow-lg">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80" alt="Modern living room designed by {{ site.company_name }}" class="w-full h-full object-cover" loading="eager">
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="container-app py-20">
+  <div class="grid md:grid-cols-3 gap-8 text-center">
+    <div>
+      <h3 class="font-heading text-3xl font-semibold" style="color: var(--primary-color);">250+</h3>
+      <p class="text-sm mt-2" style="color: var(--muted-text-color);">Projects completed</p>
+    </div>
+    <div>
+      <h3 class="font-heading text-3xl font-semibold" style="color: var(--primary-color);">12</h3>
+      <p class="text-sm mt-2" style="color: var(--muted-text-color);">Years of experience</p>
+    </div>
+    <div>
+      <h3 class="font-heading text-3xl font-semibold" style="color: var(--primary-color);">98%</h3>
+      <p class="text-sm mt-2" style="color: var(--muted-text-color);">Client satisfaction</p>
+    </div>
+  </div>
+</section>
+
+{% if services %}
+<section class="container-app py-16">
+  <p class="section-eyebrow mb-2">What we do</p>
+  <h2 class="font-heading text-3xl font-semibold mb-10">Our Services</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for service in services %}
+    <a href="{{ service.get_absolute_url }}" class="card-surface p-6 block">
+      <img src="{{ service.image.url }}" alt="{{ service.name }}" class="w-full h-40 object-cover rounded-[var(--border-radius-md)] mb-4" loading="lazy">
+      <h3 class="font-semibold text-lg mb-2">{{ service.name }}</h3>
+      <p class="text-sm line-clamp-3" style="color: var(--muted-text-color);">{{ service.description|truncatewords:20 }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section class="py-16" style="background: var(--surface-color);">
+  <div class="container-app">
+    <p class="section-eyebrow mb-2">Portfolio</p>
+    <h2 class="font-heading text-3xl font-semibold mb-10">Featured Projects</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for project in projects %}
+      <a href="{{ project.get_absolute_url }}" class="card-surface overflow-hidden block group">
+        <div class="overflow-hidden h-56">
+          {% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">{% else %}<div class="w-full h-full" style="background: var(--background-color);"></div>{% endif %}
+        </div>
+        <div class="p-5">
+          <p class="text-xs uppercase tracking-wide mb-1" style="color: var(--primary-color);">{{ project.category.name|default:"" }}</p>
+          <h3 class="font-semibold text-lg">{{ project.title }}</h3>
+          <p class="text-sm mt-1" style="color: var(--muted-text-color);">{{ project.location }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if gallery_images %}
+<section class="container-app py-16">
+  <p class="section-eyebrow mb-2">Gallery</p>
+  <h2 class="font-heading text-3xl font-semibold mb-10">A Glimpse Of Our Work</h2>
+  <div class="columns-2 md:columns-3 gap-4 space-y-4">
+    {% for image in gallery_images %}
+    <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}" class="w-full rounded-[var(--border-radius-md)] shadow-sm break-inside-avoid" loading="lazy">
+    {% endfor %}
+  </div>
+  <div class="text-center mt-8"><a href="{% url 'media_manager:gallery' %}" class="btn-outline">View Full Gallery</a></div>
+</section>
+{% endif %}
+
+{% if blog_posts %}
+<section class="py-16" style="background: var(--surface-color);">
+  <div class="container-app">
+    <p class="section-eyebrow mb-2">Journal</p>
+    <h2 class="font-heading text-3xl font-semibold mb-10">From the Blog</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for post in blog_posts %}
+      <a href="{{ post.get_absolute_url }}" class="card-surface overflow-hidden block">
+        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-full h-36 object-cover" loading="lazy">
+        <div class="p-4">
+          <h3 class="font-semibold text-sm leading-snug">{{ post.title }}</h3>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="container-app py-16">
+  <p class="section-eyebrow mb-2">Testimonials</p>
+  <h2 class="font-heading text-3xl font-semibold mb-10">What Our Clients Say</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for t in testimonials %}
+    <div class="card-surface p-6">
+      <p class="star-rating mb-3">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+      <p class="text-sm italic mb-4" style="color: var(--text-color);">&ldquo;{{ t.comment|truncatewords:30 }}&rdquo;</p>
+      <p class="text-sm font-semibold">{{ t.name }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="py-20" style="background: var(--primary-color); color: var(--secondary-color);">
+  <div class="container-app text-center">
+    <h2 class="font-heading text-3xl font-semibold mb-4">Ready to redesign your space?</h2>
+    <p class="mb-8 opacity-90">Tell us about your project and we'll get back to you within 24 hours.</p>
+    <a href="{% url 'enquiries:create' %}" class="inline-block bg-white text-[var(--primary-color)] font-semibold px-8 py-3 rounded-[var(--border-radius-md)] hover:opacity-90 transition">Start Your Project</a>
+  </div>
+</section>
+{% endblock %}

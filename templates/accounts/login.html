@@ -1,0 +1,10 @@
+{% extends "accounts/_auth_form.html" %}
+{% block title %}Login — {{ site.company_name }}{% endblock %}
+{% block auth_title %}Welcome back{% endblock %}
+{% block auth_submit_label %}Log In{% endblock %}
+{% block auth_extra_links %}
+<p class="text-sm text-center" style="color: var(--muted-text-color);">
+  <a href="{% url 'accounts:password_reset' %}" style="color: var(--primary-color);">Forgot password?</a> &middot;
+  New here? <a href="{% url 'accounts:signup' %}" style="color: var(--primary-color);">Sign up</a>
+</p>
+{% endblock %}

@@ -1,0 +1,47 @@
+<footer class="mt-24 border-t" style="border-color: var(--border-color); background: var(--surface-color);">
+  <div class="container-app py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div>
+      <h3 class="font-heading text-lg font-semibold mb-2" style="color: var(--primary-color);">{{ site.company_name }}</h3>
+      <p class="text-sm" style="color: var(--muted-text-color);">{{ site.tagline }}</p>
+      <div class="flex gap-3 mt-4">
+        {% if site.instagram_url %}<a href="{{ site.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram">IG</a>{% endif %}
+        {% if site.facebook_url %}<a href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook">FB</a>{% endif %}
+        {% if site.linkedin_url %}<a href="{{ site.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn">LI</a>{% endif %}
+        {% if site.youtube_url %}<a href="{{ site.youtube_url }}" target="_blank" rel="noopener" aria-label="YouTube">YT</a>{% endif %}
+      </div>
+    </div>
+
+    <div>
+      <h4 class="font-semibold mb-3 text-sm uppercase tracking-wide" style="color: var(--muted-text-color);">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="{% url 'core:about' %}">About Us</a></li>
+        <li><a href="{% url 'projects:list' %}">Projects</a></li>
+        <li><a href="{% url 'blog:list' %}">Blog</a></li>
+        <li><a href="{% url 'testimonials:create' %}">Share a Review</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-semibold mb-3 text-sm uppercase tracking-wide" style="color: var(--muted-text-color);">Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="{% url 'services:list' %}">All Services</a></li>
+        <li><a href="{% url 'enquiries:create' %}">Get a Quote</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-semibold mb-3 text-sm uppercase tracking-wide" style="color: var(--muted-text-color);">Contact</h4>
+      <ul class="space-y-2 text-sm" style="color: var(--muted-text-color);">
+        {% if site.phone_number %}<li>{{ site.phone_number }}</li>{% endif %}
+        {% if site.email_address %}<li>{{ site.email_address }}</li>{% endif %}
+        {% if site.company_address %}<li>{{ site.company_address }}</li>{% endif %}
+        {% if site.whatsapp_number %}<li><a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener">WhatsApp Us</a></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t py-6 text-center text-xs" style="border-color: var(--border-color); color: var(--muted-text-color);">
+    &copy; {% now "Y" %} {{ site.company_name }}. All rights reserved. &middot;
+    <a href="#">Privacy Policy</a> &middot; <a href="#">Terms &amp; Conditions</a>
+  </div>
+</footer>

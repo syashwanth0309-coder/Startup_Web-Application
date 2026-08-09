@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container-app py-24 max-w-md mx-auto">
+  <h1 class="font-heading text-3xl font-semibold mb-8 text-center">{% block auth_title %}{% endblock %}</h1>
+  <div class="card-surface p-8">
+    {% block auth_body %}{% endblock %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b" style="border-color: var(--border-color);">
+  <nav class="container-app flex items-center justify-between h-20">
+    <a href="{% url 'core:home' %}" class="flex items-center gap-2 font-heading text-xl font-semibold" style="color: var(--primary-color);">
+      {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.company_name }} logo" class="h-9 w-9 object-contain">{% endif %}
+      {{ site.company_name }}
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <li><a href="{% url 'core:home' %}" class="hover:text-[var(--primary-color)]">Home</a></li>
+      <li><a href="{% url 'core:about' %}" class="hover:text-[var(--primary-color)]">About</a></li>
+      <li><a href="{% url 'services:list' %}" class="hover:text-[var(--primary-color)]">Services</a></li>
+      <li><a href="{% url 'projects:list' %}" class="hover:text-[var(--primary-color)]">Projects</a></li>
+      <li><a href="{% url 'media_manager:gallery' %}" class="hover:text-[var(--primary-color)]">Gallery</a></li>
+      <li><a href="{% url 'blog:list' %}" class="hover:text-[var(--primary-color)]">Blog</a></li>
+      <li><a href="{% url 'enquiries:create' %}" class="hover:text-[var(--primary-color)]">Contact</a></li>
+    </ul>
+
+    <div class="hidden md:flex items-center gap-3">
+      {% if user.is_authenticated %}
+        {% if user.is_enquiry_manager %}<a href="{% url 'dashboard:home' %}" class="btn-outline text-sm py-2 px-4">Panel</a>{% endif %}
+        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn-primary text-sm py-2 px-4" type="submit">Logout</button></form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="text-sm font-medium hover:text-[var(--primary-color)]">Login</a>
+        <a href="{% url 'enquiries:create' %}" class="btn-primary text-sm py-2 px-5">Get a Quote</a>
+      {% endif %}
+    </div>
+
+    <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="md:hidden hidden border-t bg-white" style="border-color: var(--border-color);">
+    <ul class="container-app py-4 flex flex-col gap-4 text-sm font-medium">
+      <li><a href="{% url 'core:home' %}">Home</a></li>
+      <li><a href="{% url 'core:about' %}">About</a></li>
+      <li><a href="{% url 'services:list' %}">Services</a></li>
+      <li><a href="{% url 'projects:list' %}">Projects</a></li>
+      <li><a href="{% url 'media_manager:gallery' %}">Gallery</a></li>
+      <li><a href="{% url 'blog:list' %}">Blog</a></li>
+      <li><a href="{% url 'enquiries:create' %}" class="btn-primary inline-block text-center">Get a Quote</a></li>
+    </ul>
+  </div>
+</header>

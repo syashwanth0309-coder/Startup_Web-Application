@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ site.company_name }} — {{ site.tagline }}{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}{{ site.default_seo_description|default:site.tagline }}{% endblock %}">
+{% block og_tags %}
+<meta property="og:title" content="{{ site.company_name }}">
+<meta property="og:description" content="{{ site.tagline }}">
+<meta property="og:type" content="website">
+{% endblock %}
+{% if site.favicon %}<link rel="icon" href="{{ site.favicon.url }}">{% endif %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+<style>
+  /* Live theme override — sourced from SiteSettings, never hard-coded (spec §4). */
+  :root {
+    --primary-color: {{ site.primary_color }};
+    --secondary-color: {{ site.secondary_color }};
+    --accent-color: {{ site.accent_color }};
+  }
+</style>
+{% block extra_head %}{% endblock %}
+</head>
+<body class="antialiased">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+{% include "partials/navbar.html" %}
+
+{% if messages %}
+<div class="container-app mt-4 space-y-2">
+  {% for message in messages %}
+  <div class="rounded-md px-4 py-3 text-sm font-medium {% if message.tags == 'success' %}bg-green-50 text-green-800 border border-green-200{% else %}bg-red-50 text-red-800 border border-red-200{% endif %}">
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<main id="main-content">
+{% block content %}{% endblock %}
+</main>
+
+{% include "partials/footer.html" %}
+<script src="{% static 'js/main.js' %}" defer></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

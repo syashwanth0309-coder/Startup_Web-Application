@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} — {{ site.company_name }}{% endblock %}
+{% block meta_description %}{{ project.description|truncatewords:25 }}{% endblock %}
+{% block content %}
+<section class="container-app py-20 max-w-5xl">
+  {% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-96 object-cover rounded-[var(--border-radius-lg)] mb-8">{% endif %}
+  <p class="text-xs uppercase tracking-wide mb-2" style="color: var(--primary-color);">{{ project.category.name|default:"" }}</p>
+  <h1 class="font-heading text-4xl font-semibold mb-2">{{ project.title }}</h1>
+  <p class="mb-8" style="color: var(--muted-text-color);">{{ project.location }}{% if project.completion_date %} &middot; Completed {{ project.completion_date|date:"M Y" }}{% endif %}</p>
+  <p class="leading-relaxed mb-10" style="color: var(--muted-text-color);">{{ project.description }}</p>
+
+  {% if project.images.all %}
+  <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10">
+    {% for img in project.images.all %}
+    <img src="{{ img.image.url }}" alt="{{ img.caption|default:project.title }}" class="w-full h-48 object-cover rounded-[var(--border-radius-md)]" loading="lazy">
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if project.videos.all %}
+  <h2 class="font-heading text-2xl font-semibold mb-4">Project Videos</h2>
+  <div class="grid sm:grid-cols-2 gap-6 mb-10">
+    {% for video in project.videos.all %}
+    <div class="aspect-video rounded-[var(--border-radius-md)] overflow-hidden relative bg-black/5"
+         data-video-container data-src="{{ video.video_url|default:video.video_file.url }}" data-embed="{% if video.video_url %}true{% else %}false{% endif %}">
+      {% if video.thumbnail %}<img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="w-full h-full object-cover">{% endif %}
+      <button data-lazy-video class="absolute inset-0 flex items-center justify-center text-white text-4xl" aria-label="Play video">▶</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <a href="{% url 'enquiries:create' %}" class="btn-primary">Start a Similar Project</a>
+</section>
+{% endblock %}

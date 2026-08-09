@@ -1,0 +1,40 @@
+{% extends "admin_panel/_panel_base.html" %}
+{% block title %}Enquiries — {{ site.company_name }}{% endblock %}
+{% block panel_content %}
+<div class="flex items-center justify-between mb-8 flex-wrap gap-4">
+  <h1 class="font-heading text-3xl font-semibold">Enquiries</h1>
+  <a href="{% url 'enquiries:export' %}?status={{ current_status }}" class="btn-outline text-sm">Export to Excel</a>
+</div>
+
+<form method="get" class="flex flex-wrap gap-4 mb-6">
+  <input type="search" name="q" value="{{ query }}" placeholder="Search by name or email" class="max-w-xs">
+  <select name="status" onchange="this.form.submit()">
+    <option value="">All statuses</option>
+    {% for key, label in status_choices %}
+    <option value="{{ key }}" {% if current_status == key %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn-outline text-sm">Filter</button>
+</form>
+
+<div class="card-surface overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead><tr class="text-left border-b" style="border-color: var(--border-color);">
+      <th class="py-3 px-4">Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Received</th>
+    </tr></thead>
+    <tbody>
+    {% for e in enquiries %}
+    <tr class="border-b" style="border-color: var(--border-color);">
+      <td class="py-3 px-4"><a href="{% url 'enquiries:detail' e.pk %}" style="color: var(--primary-color);">{{ e.name }}</a></td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.phone }}</td>
+      <td>{{ e.get_status_display }}</td>
+      <td>{{ e.created_at|date:"M d, Y" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="py-6 text-center" style="color: var(--muted-text-color);">No enquiries found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

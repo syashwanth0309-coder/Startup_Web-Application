@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Share Your Experience — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20 max-w-xl mx-auto">
+  <p class="section-eyebrow mb-2">Testimonials</p>
+  <h1 class="font-heading text-3xl font-semibold mb-8">Share your experience</h1>
+  <form method="post" enctype="multipart/form-data" class="card-surface p-8 space-y-5" novalidate>
+    {% csrf_token %}
+    {{ form.website }}
+    {% for field in form.visible_fields %}
+    <div>
+      <label for="{{ field.id_for_label }}" class="block text-sm font-medium mb-1">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<p class="text-xs mt-1" style="color: var(--muted-text-color);">{{ field.help_text }}</p>{% endif %}
+      {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="btn-primary w-full justify-center">Submit Review</button>
+  </form>
+</section>
+{% endblock %}

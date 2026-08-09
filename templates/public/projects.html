@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Projects — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20">
+  <p class="section-eyebrow mb-2">Portfolio</p>
+  <h1 class="font-heading text-4xl font-semibold mb-8">Our Projects</h1>
+
+  <div class="flex flex-wrap gap-3 mb-10">
+    <a href="{% url 'projects:list' %}" class="btn-outline text-sm py-2 px-4 {% if not active_category %}bg-[var(--primary-color)] text-white{% endif %}">All</a>
+    {% for cat in categories %}
+    <a href="?category={{ cat.slug }}" class="btn-outline text-sm py-2 px-4 {% if active_category == cat.slug %}bg-[var(--primary-color)] text-white{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for project in projects %}
+    <a href="{{ project.get_absolute_url }}" class="card-surface overflow-hidden block group">
+      <div class="overflow-hidden h-56">
+        {% if project.cover_image %}<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">{% else %}<div class="w-full h-full" style="background: var(--background-color);"></div>{% endif %}
+      </div>
+      <div class="p-5">
+        <p class="text-xs uppercase tracking-wide mb-1" style="color: var(--primary-color);">{{ project.category.name|default:"" }}</p>
+        <h3 class="font-semibold text-lg">{{ project.title }}</h3>
+        <p class="text-sm mt-1" style="color: var(--muted-text-color);">{{ project.location }}</p>
+      </div>
+    </a>
+    {% empty %}
+    <p style="color: var(--muted-text-color);">Projects will appear here once added from the admin panel.</p>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

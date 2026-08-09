@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Gallery — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20">
+  <p class="section-eyebrow mb-2">Gallery</p>
+  <h1 class="font-heading text-4xl font-semibold mb-10">Images &amp; Videos</h1>
+
+  <h2 class="font-heading text-2xl font-semibold mb-6">Images</h2>
+  <div class="columns-2 md:columns-3 gap-4 space-y-4 mb-16">
+    {% for image in images %}
+    <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:image.title }}" class="w-full rounded-[var(--border-radius-md)] shadow-sm break-inside-avoid" loading="lazy">
+    {% empty %}
+    <p style="color: var(--muted-text-color);">No images yet.</p>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+
+  {% if videos %}
+  <h2 class="font-heading text-2xl font-semibold mb-6 mt-16">Videos</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for video in videos %}
+    <div class="aspect-video rounded-[var(--border-radius-md)] overflow-hidden relative bg-black/5"
+         data-video-container data-src="{{ video.video_url|default:video.video_file.url }}" data-embed="{% if video.video_url %}true{% else %}false{% endif %}">
+      {% if video.thumbnail %}<img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="w-full h-full object-cover" loading="lazy">{% endif %}
+      <button data-lazy-video class="absolute inset-0 flex items-center justify-center text-white text-4xl" aria-label="Play {{ video.title }}">▶</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

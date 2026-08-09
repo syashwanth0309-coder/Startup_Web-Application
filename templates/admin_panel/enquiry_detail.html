@@ -1,0 +1,50 @@
+{% extends "admin_panel/_panel_base.html" %}
+{% block title %}Enquiry — {{ enquiry.name }}{% endblock %}
+{% block panel_content %}
+<a href="{% url 'enquiries:list' %}" class="text-sm" style="color: var(--primary-color);">&larr; Back to Enquiries</a>
+<h1 class="font-heading text-3xl font-semibold mt-3 mb-8">{{ enquiry.name }}</h1>
+
+<div class="grid md:grid-cols-2 gap-8">
+  <div class="card-surface p-6">
+    <h2 class="font-semibold mb-4">Details</h2>
+    <dl class="text-sm space-y-2">
+      <div><dt class="inline font-medium">Email:</dt> <dd class="inline">{{ enquiry.email }}</dd></div>
+      <div><dt class="inline font-medium">Phone:</dt> <dd class="inline">{{ enquiry.phone }}</dd></div>
+      <div><dt class="inline font-medium">Project Type:</dt> <dd class="inline">{{ enquiry.get_project_type_display }}</dd></div>
+      <div><dt class="inline font-medium">Budget:</dt> <dd class="inline">{{ enquiry.get_budget_range_display }}</dd></div>
+      <div><dt class="inline font-medium">Location:</dt> <dd class="inline">{{ enquiry.location }}</dd></div>
+      <div><dt class="font-medium">Message:</dt><dd class="mt-1" style="color: var(--muted-text-color);">{{ enquiry.message }}</dd></div>
+    </dl>
+
+    <form method="post" class="mt-6 space-y-4">
+      {% csrf_token %}
+      {% for field in status_form %}
+      <div>
+        <label class="block text-sm font-medium mb-1">{{ field.label }}</label>
+        {{ field }}
+      </div>
+      {% endfor %}
+      <button type="submit" name="update_status" class="btn-primary">Update Status</button>
+    </form>
+  </div>
+
+  <div class="card-surface p-6">
+    <h2 class="font-semibold mb-4">Internal Notes</h2>
+    <div class="space-y-3 mb-6 max-h-64 overflow-y-auto">
+      {% for note in enquiry.notes.all %}
+      <div class="text-sm border-b pb-2" style="border-color: var(--border-color);">
+        <p>{{ note.note }}</p>
+        <p class="text-xs mt-1" style="color: var(--muted-text-color);">{{ note.author }} — {{ note.created_at|date:"M d, Y H:i" }}</p>
+      </div>
+      {% empty %}
+      <p class="text-sm" style="color: var(--muted-text-color);">No notes yet.</p>
+      {% endfor %}
+    </div>
+    <form method="post" class="space-y-3">
+      {% csrf_token %}
+      {{ note_form.note }}
+      <button type="submit" name="add_note" class="btn-outline text-sm">Add Note</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

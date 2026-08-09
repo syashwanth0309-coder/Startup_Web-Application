@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} — {{ site.company_name }}{% endblock %}
+{% block meta_description %}{{ service.description|truncatewords:25 }}{% endblock %}
+{% block content %}
+<section class="container-app py-20 max-w-3xl">
+  <img src="{{ service.image.url }}" alt="{{ service.name }}" class="w-full h-80 object-cover rounded-[var(--border-radius-lg)] mb-8">
+  <h1 class="font-heading text-4xl font-semibold mb-4">{{ service.name }}</h1>
+  {% if service.starting_price %}<p class="font-semibold mb-6" style="color: var(--primary-color);">Starting at ₹{{ service.starting_price }}</p>{% endif %}
+  <p class="leading-relaxed" style="color: var(--muted-text-color);">{{ service.description }}</p>
+  <a href="{% url 'enquiries:create' %}" class="btn-primary mt-8 inline-block">Enquire About This Service</a>
+</section>
+{% endblock %}

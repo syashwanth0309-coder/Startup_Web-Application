@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20 grid md:grid-cols-2 gap-14">
+  <div>
+    <p class="section-eyebrow mb-2">Get In Touch</p>
+    <h1 class="font-heading text-4xl font-semibold mb-6">Let's design your next space</h1>
+    <p class="mb-8" style="color: var(--muted-text-color);">Tell us a bit about your project and we'll reach out within 24 hours.</p>
+
+    <ul class="space-y-3 text-sm" style="color: var(--muted-text-color);">
+      {% if site.phone_number %}<li>📞 {{ site.phone_number }}</li>{% endif %}
+      {% if site.email_address %}<li>✉️ {{ site.email_address }}</li>{% endif %}
+      {% if site.company_address %}<li>📍 {{ site.company_address }}</li>{% endif %}
+      {% if site.whatsapp_number %}<li><a href="https://wa.me/{{ site.whatsapp_number }}" target="_blank" rel="noopener" class="btn-outline inline-block mt-2">Chat on WhatsApp</a></li>{% endif %}
+    </ul>
+  </div>
+
+  <form method="post" class="card-surface p-8 space-y-5" novalidate>
+    {% csrf_token %}
+    {{ form.website }}
+
+    {% for field in form.visible_fields %}
+    <div>
+      <label for="{{ field.id_for_label }}" class="block text-sm font-medium mb-1">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<p class="text-xs text-red-600 mt-1">{{ field.errors|striptags }}</p>{% endif %}
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn-primary w-full justify-center">Send Enquiry</button>
+  </form>
+</section>
+{% endblock %}

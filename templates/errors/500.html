@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Something Went Wrong{% endblock %}
+{% block content %}
+<section class="container-app py-32 text-center max-w-lg mx-auto">
+  <p class="font-heading text-6xl font-semibold mb-4" style="color: var(--primary-color);">500</p>
+  <h1 class="font-heading text-2xl font-semibold mb-4">Something Went Wrong</h1>
+  <p class="mb-8" style="color: var(--muted-text-color);">We hit an unexpected error. Our team has been notified.</p>
+  <a href="{% url 'core:home' %}" class="btn-primary inline-block">Back to Home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}About Us — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20 max-w-4xl">
+  <p class="section-eyebrow mb-2">About Us</p>
+  <h1 class="font-heading text-4xl font-semibold mb-8">The story behind {{ site.company_name }}</h1>
+  <p class="text-lg leading-relaxed mb-10" style="color: var(--muted-text-color);">{{ settings.about_description }}</p>
+
+  <div class="grid md:grid-cols-3 gap-8 mb-14">
+    <div class="card-surface p-6">
+      <h3 class="font-semibold mb-2" style="color: var(--primary-color);">Mission</h3>
+      <p class="text-sm" style="color: var(--muted-text-color);">{{ settings.mission }}</p>
+    </div>
+    <div class="card-surface p-6">
+      <h3 class="font-semibold mb-2" style="color: var(--primary-color);">Vision</h3>
+      <p class="text-sm" style="color: var(--muted-text-color);">{{ settings.vision }}</p>
+    </div>
+    <div class="card-surface p-6">
+      <h3 class="font-semibold mb-2" style="color: var(--primary-color);">Values</h3>
+      <ul class="text-sm space-y-1" style="color: var(--muted-text-color);">
+        {% for v in values_list %}<li>&bull; {{ v }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {% if settings.history %}
+  <h2 class="font-heading text-2xl font-semibold mb-4">Our Journey</h2>
+  <p class="leading-relaxed" style="color: var(--muted-text-color);">{{ settings.history }}</p>
+  {% endif %}
+</section>
+{% endblock %}

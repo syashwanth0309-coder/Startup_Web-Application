@@ -1,0 +1,26 @@
+{% extends "admin_panel/_panel_base.html" %}
+{% block title %}Testimonials — {{ site.company_name }}{% endblock %}
+{% block panel_content %}
+<h1 class="font-heading text-3xl font-semibold mb-8">Testimonial Moderation</h1>
+<div class="grid md:grid-cols-2 gap-6">
+  {% for t in testimonials %}
+  <div class="card-surface p-5">
+    <p class="star-rating mb-2">{% for i in "12345" %}{% if forloop.counter <= t.rating %}★{% else %}☆{% endif %}{% endfor %}</p>
+    <p class="text-sm mb-2">{{ t.comment }}</p>
+    <p class="text-xs mb-4" style="color: var(--muted-text-color);">{{ t.name }} — {{ t.get_status_display }}{% if t.is_featured %} &middot; Featured{% endif %}</p>
+    <div class="flex flex-wrap gap-2 text-xs">
+      <a href="{% url 'testimonials:moderate_action' t.pk 'approve' %}" class="btn-outline py-1.5 px-3">Approve</a>
+      <a href="{% url 'testimonials:moderate_action' t.pk 'hide' %}" class="btn-outline py-1.5 px-3">Hide</a>
+      {% if t.is_featured %}
+      <a href="{% url 'testimonials:moderate_action' t.pk 'unfeature' %}" class="btn-outline py-1.5 px-3">Unfeature</a>
+      {% else %}
+      <a href="{% url 'testimonials:moderate_action' t.pk 'feature' %}" class="btn-outline py-1.5 px-3">Feature</a>
+      {% endif %}
+      <a href="{% url 'testimonials:moderate_action' t.pk 'delete' %}" class="btn-outline py-1.5 px-3" onclick="return confirm('Delete this testimonial?');">Delete</a>
+    </div>
+  </div>
+  {% empty %}
+  <p style="color: var(--muted-text-color);">No testimonials submitted yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

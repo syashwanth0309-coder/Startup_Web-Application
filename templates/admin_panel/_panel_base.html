@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container-app py-10 grid md:grid-cols-[220px_1fr] gap-10">
+  <aside class="space-y-1 text-sm">
+    <p class="text-xs uppercase tracking-wide font-semibold mb-3" style="color: var(--muted-text-color);">Admin Panel</p>
+    <a href="{% url 'dashboard:home' %}" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Dashboard</a>
+    {% if user.is_content_manager %}
+    <a href="{% url 'dashboard:content_management' %}" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Content Management</a>
+    <a href="{% url 'testimonials:moderate_list' %}" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Testimonials</a>
+    <a href="/django-admin/blog/blogpost/" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Blog Posts</a>
+    <a href="/django-admin/projects/project/" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Projects</a>
+    <a href="/django-admin/services/service/" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Services</a>
+    <a href="/django-admin/media_manager/galleryimage/" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Media</a>
+    {% endif %}
+    {% if user.is_enquiry_manager %}
+    <a href="{% url 'enquiries:list' %}" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Enquiries</a>
+    {% endif %}
+    {% if user.is_super_admin %}
+    <a href="/django-admin/" class="block px-3 py-2 rounded-[var(--border-radius-sm)] hover:bg-[var(--background-color)]">Django Admin (raw DB)</a>
+    {% endif %}
+  </aside>
+  <div>{% block panel_content %}{% endblock %}</div>
+</div>
+{% endblock %}

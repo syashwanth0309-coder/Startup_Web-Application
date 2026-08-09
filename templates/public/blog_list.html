@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Blog — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20">
+  <p class="section-eyebrow mb-2">Journal</p>
+  <h1 class="font-heading text-4xl font-semibold mb-8">Design Insights &amp; Stories</h1>
+
+  <form method="get" class="mb-10 max-w-md">
+    <input type="search" name="q" value="{{ query }}" placeholder="Search articles..."
+           class="w-full border rounded-[var(--border-radius-md)] px-4 py-3 text-sm" style="border-color: var(--border-color);">
+  </form>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for post in posts %}
+    <a href="{{ post.get_absolute_url }}" class="card-surface overflow-hidden block">
+      <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-full h-44 object-cover" loading="lazy">
+      <div class="p-5">
+        {% if post.category %}<p class="text-xs uppercase tracking-wide mb-1" style="color: var(--primary-color);">{{ post.category.name }}</p>{% endif %}
+        <h3 class="font-semibold text-lg mb-2">{{ post.title }}</h3>
+        <p class="text-xs" style="color: var(--muted-text-color);">{{ post.published_at|date:"M d, Y" }}</p>
+      </div>
+    </a>
+    {% empty %}
+    <p style="color: var(--muted-text-color);">No articles match your search.</p>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}

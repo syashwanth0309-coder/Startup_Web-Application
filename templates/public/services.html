@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Our Services — {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="container-app py-20">
+  <p class="section-eyebrow mb-2">What We Do</p>
+  <h1 class="font-heading text-4xl font-semibold mb-10">Our Services</h1>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for service in services %}
+    <a href="{{ service.get_absolute_url }}" class="card-surface p-6 block">
+      <img src="{{ service.image.url }}" alt="{{ service.name }}" class="w-full h-40 object-cover rounded-[var(--border-radius-md)] mb-4" loading="lazy">
+      <h3 class="font-semibold text-lg mb-2">{{ service.name }}</h3>
+      <p class="text-sm mb-3" style="color: var(--muted-text-color);">{{ service.description|truncatewords:20 }}</p>
+      {% if service.starting_price %}<p class="text-sm font-semibold" style="color: var(--primary-color);">From ₹{{ service.starting_price }}</p>{% endif %}
+    </a>
+    {% empty %}
+    <p style="color: var(--muted-text-color);">Services will appear here once added from the admin panel.</p>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" %}
+</section>
+{% endblock %}
